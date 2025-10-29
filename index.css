@@ -1,0 +1,150 @@
+/* All common css start */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    outline: 0;
+}
+a{
+    text-decoration: none;
+    
+}
+ul,li{
+    list-style-type: none;
+
+}
+
+
+    
+
+
+/* All common css end */
+.HadderPart{
+    padding: 35px;
+    
+    background-color: rgb(37, 36, 36);
+}
+.contaner1{
+    width: 1320px;
+    
+    margin: 0 auto;
+    
+}
+.contaner1,ul,li,a{
+    display: flex;
+    justify-content: center;
+    padding: 0 30px;
+    color: white;
+    font-size: 20px;
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 700;
+      transition: all linear .4s;
+}
+.contaner1,ul,li,a:hover{
+    color:red;
+}
+.bannerBG{
+    padding: 400px 0px;
+    background:url(1.png) ;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+.bannerText h1{
+text-align: center;
+font-size: 100px;
+color: white;
+transition:all linear.4s;
+text-transform: uppercase;
+      font-family: "Archivo Black", sans-serif;
+      
+      left: 750px;
+
+}
+.bannerText h1:hover{
+    color: rgb(95, 117, 51);}
+
+.bannerText h1{
+ 
+display: inline-block;
+position: relative;
+border-top: 100%;
+border: 100%;
+
+}
+.bannerText h1::before{
+    position: absolute;
+    width:.1px;
+    height: 10px;
+    background: black;
+     left: 0;
+    bottom: 0;
+    content: "";
+ transition: 0.4s;
+}
+.bannerText h1::after{
+    position: absolute;
+    width:.1px;
+    height: 10px;
+    background: black;
+     top: 0;
+    right: 0;
+    content: "";
+transition: 0.4s;
+}
+
+    
+
+.bannerText h1:hover::before{
+    width: 100%;
+    
+}
+.bannerText h1:hover::after{
+    width: 100%;
+    
+}
+.one{
+    height: 400px;
+    background-color: greenyellow;
+    position: relative;
+}
+.one1{
+    height: 150px;
+    width: 150px;
+    background-color: blue;
+    position: absolute;
+    left: 40px;
+    top: 40px;
+    z-index: 3;
+}
+.one2{
+    height: 150px;
+    width: 150px;
+    background-color: black;
+    position: absolute;
+ left: 50px;
+    top: 50px;
+    z-index: 2;
+}
+.one3{
+    height: 150px;
+    width: 150px;
+    background-color: rgb(42, 42, 48);
+    position: absolute;
+     left: 60px;
+    top: 60px;
+    z-index: 1;
+}
+    
+
+
+
+    
+
+
+ 
+    
+    
+
+
+
