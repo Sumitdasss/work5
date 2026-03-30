@@ -15,7 +15,14 @@ ul,li{
 }
 
 
-    
+   #login-btn {
+    transition: all 0.2s ease;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+} 
 
 
 /* All common css end */
