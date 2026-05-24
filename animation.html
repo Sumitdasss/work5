@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSAP Heart Particle Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        svg {
+            display: none;
+        }
+    </style>
+    <!-- Three.js এবং GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <!-- হার্ট শেপের SVG পাথ -->
+    <svg viewBox="0 0 100 100">
+        <path id="heart-path" d="M12 4.419c-2.826-5.695-11.999-4.064-11.999 3.27 0 7.27 9.903 10.938 11.999 15.311 2.096-4.373 12-8.041 12-15.311 0-7.327-9.17-8.972-12-3.27z"/>
+    </svg>
+
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        camera.position.z = 30;
+
+        const path = document.querySelector("#heart-path");
+        const length = path.getTotalLength();
+        const vertices = [];
+        const originalPositions = []; 
+
+        // ১. i += 0.02 করা হয়েছে (আগে ছিল 0.1) যাতে পার্টিকেলের সংখ্যা অনেক বেড়ে গাঢ় বা ঘন দেখায়
+        for (let i = 0; i < length; i += 0.02) {
+            const point = path.getPointAtLength(i);
+            
+            // ২. হার্ট ছোট করার জন্য গুণফল কমিয়ে ১.০ করা হয়েছে (আগে ১.৫ ছিল)
+            const x = (point.x - 12) * 1.0;
+            const y = (-point.y + 11) * 1.0;
+            const z = 0;
+
+            // কণাগুলোর ছড়ানো ভাবও কিছুটা কমিয়ে আনা হয়েছে যাতে আরও স্পষ্ট হয়
+            const targetX = x + (Math.random() - 0.5) * 1.2;
+            const targetY = y + (Math.random() - 0.5) * 1.2;
+            const targetZ = z + (Math.random() - 0.5) * 2;
+
+            vertices.push(0, 0, 0); 
+            
+            originalPositions.push({
+                x: 0, y: 0, z: 0,          
+                tx: targetX, ty: targetY, tz: targetZ 
+            });
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        const positionsAttribute = new THREE.Float32BufferAttribute(new Float32Array(vertices), 3);
+        geometry.setAttribute('position', positionsAttribute);
+
+        // ৩. পার্টিকেল সাইজ ও অপাসিটি বাড়িয়ে আরও ব্রাইট করা হয়েছে
+        const material = new THREE.PointsMaterial({
+            color: 0xff2a75, // আরও কড়া গোলাপি-লাল কালার
+            size: 0.35,      // পার্টিকেলের সাইজ বড় করা হয়েছে
+            transparent: true,
+            opacity: 0.95,    // অপাসিটি বাড়িয়ে দেওয়া হয়েছে
+            blending: THREE.AdditiveBlending 
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        const tl = gsap.timeline({
+            repeat: -1,
+            yoyo: true,
+            repeatDelay: 1
+        });
+
+        originalPositions.forEach((pos, index) => {
+            tl.to(pos, {
+                x: pos.tx,
+                y: pos.ty,
+                z: pos.tz,
+                duration: gsap.utils.random(1.5, 3.5), 
+                ease: "power2.inOut",
+                onUpdate: () => {
+                    const pArray = geometry.attributes.position.array;
+                    pArray[index * 3] = pos.x;
+                    pArray[index * 3 + 1] = pos.y;
+                    pArray[index * 3 + 2] = pos.z;
+                    geometry.attributes.position.needsUpdate = true;
+                }
+            }, index * 0.0008); // কণা বেশি হওয়ায় ডিলে টাইম কমানো হয়েছে যাতে জলদি অ্যানিমেট হয়
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.002; 
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
